@@ -3,15 +3,449 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hello world</title>
+    <meta name="theme-color" content="#f2f5f8">
+    <meta name="description" content="The CV of Anton Toft Jensen, Senior Software Engineer at Energinet in Denmark. Experience in integration platforms, containerized applications, and CI/CD.">
+    <title>Anton Toft Jensen — Software Engineer</title>
+    <link rel="icon" type="image/png" href="https://github.com/identicons/tonan-dev.png">
     <style>
+      :root {
+        color-scheme: light;
+        --canvas: #f2f5f8;
+        --paper: #fff;
+        --ink: #152538;
+        --body: #35465a;
+        --muted: #526479;
+        --line: #dce4ec;
+        --accent: #205499;
+        --navy: #111f33;
+      }
+
+      * { box-sizing: border-box; }
+
       body {
-        background: white;
-        color: black;
+        margin: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+
+      h1, h2, h3, h4, p, ul { margin: 0; }
+      a { color: var(--accent); text-underline-offset: .2em; }
+      a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+      .skip-link {
+        position: absolute;
+        left: 1rem;
+        top: 1rem;
+        padding: .5rem .75rem;
+        background: var(--paper);
+      }
+
+      .skip-link:not(:focus) { clip-path: inset(50%); }
+
+      .page {
+        width: min(1120px, calc(100% - 3rem));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: .75rem 1.5rem;
+        padding: 1.2rem 0;
+      }
+
+      .wordmark {
+        color: var(--ink);
+        font-size: .9rem;
+        font-weight: 750;
+        text-decoration: none;
+      }
+
+      .site-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .4rem 1.4rem;
+      }
+
+      .site-nav a {
+        color: var(--muted);
+        font-size: .875rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .site-nav a:hover { text-decoration: underline; }
+
+      .profile {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 1.5rem 2.5rem;
+        padding: clamp(1.5rem, 5vw, 3.5rem);
+        border-radius: 12px 12px 0 0;
+        background: linear-gradient(115deg, var(--navy) 45%, #1a3557);
+        color: #fff;
+      }
+
+      .location {
+        display: block;
+        margin-bottom: .65rem;
+        color: #b6d2f3;
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        font-size: clamp(2.2rem, 5.4vw, 4rem);
+        font-weight: 750;
+        letter-spacing: -.055em;
+        line-height: 1.08;
+      }
+
+      .headline {
+        margin-top: .65rem;
+        color: #d2e3f8;
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        font-weight: 550;
+      }
+
+      .summary {
+        max-width: 61ch;
+        margin-top: 1rem;
+        color: #e0e8f4;
+      }
+
+      .contact {
+        display: inline-flex;
+        align-items: center;
+        gap: .8rem;
+        justify-self: start;
+        padding: .6rem .9rem;
+        border: 1px solid #809ab9;
+        border-radius: 6px;
+        color: #fff;
+        font-size: .875rem;
+        font-weight: 650;
+        text-decoration: none;
+      }
+
+      .contact:hover { background: #294665; }
+      .contact svg { width: .85rem; height: .85rem; }
+
+      .resume {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 2rem clamp(1.5rem, 4vw, 3rem);
+        padding: clamp(1.25rem, 4vw, 3rem);
+        border: 1px solid var(--line);
+        border-top: 0;
+        border-radius: 0 0 12px 12px;
+        background: var(--paper);
+      }
+
+      h2 {
+        margin-bottom: 1.25rem;
+        padding-bottom: .65rem;
+        border-bottom: 2px solid var(--line);
+        font-size: 1.35rem;
+        letter-spacing: -.025em;
+        line-height: 1.25;
+      }
+
+      .employer + .employer {
+        margin-top: 1.3rem;
+        padding-top: 1.3rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .employer h3 {
+        margin-bottom: .65rem;
+        color: var(--accent);
+        font-size: 1rem;
+        font-weight: 750;
+      }
+
+      .roles {
+        display: grid;
+        gap: 1rem;
+        padding-left: 1rem;
+        border-left: 2px solid var(--line);
+      }
+
+      .role-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: .15rem .8rem;
+      }
+
+      .role-heading h4, .credential h3 { font-size: .98rem; line-height: 1.4; }
+
+      .date {
+        color: var(--muted);
+        font-size: .8rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .role ul {
+        margin-top: .5rem;
+        padding-left: 1.1rem;
+        color: var(--body);
+        font-size: .92rem;
+      }
+
+      .role li + li { margin-top: .3rem; }
+      .role li::marker { color: var(--accent); }
+
+      .credentials {
+        padding-left: clamp(1.5rem, 3vw, 2.25rem);
+        border-left: 1px solid var(--line);
+      }
+
+      .credentials section + section { margin-top: 1.8rem; }
+      .credential + .credential { margin-top: 1.1rem; }
+      .credential .date { display: block; margin-top: .3rem; }
+
+      .credential p, .skill-group p {
+        color: var(--body);
+        font-size: .9rem;
+      }
+
+      .credential h3 + p { margin-top: .25rem; }
+      .skills { grid-column: 1 / -1; }
+
+      .skill-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.15rem 2rem;
+      }
+
+      .skill-group h3 {
+        margin-bottom: .25rem;
+        color: var(--accent);
+        font-size: .93rem;
+      }
+
+      .site-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: .5rem 1rem;
+        flex-wrap: wrap;
+        padding: 1rem 0 1.6rem;
+        color: var(--muted);
+        font-size: .82rem;
+      }
+
+      @media (max-width: 800px) {
+        .profile, .resume { grid-template-columns: minmax(0, 1fr); }
+        .credentials {
+          padding-left: 0;
+          border-left: 0;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .page { width: calc(100% - 2rem); }
+        .site-header { padding: .9rem 0; }
+        .site-nav { gap: .35rem 1rem; }
+        .skill-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+
+      @page { margin: 13mm; }
+
+      @media print {
+        :root { --canvas: #fff; }
+        body { font-size: 10pt; line-height: 1.35; }
+        .page { width: 100%; }
+        .site-header, .skip-link, .site-footer, .contact svg { display: none; }
+        .profile, .resume { padding: 0; border: 0; border-radius: 0; }
+        .profile {
+          grid-template-columns: 1fr;
+          gap: .35rem;
+          margin-bottom: 1rem;
+          background: none;
+          color: var(--ink);
+        }
+        .location, .headline, .summary, .contact { color: inherit; }
+        .location, .summary, .headline { margin-block: 0; }
+        .contact { padding: 0; border: 0; }
+        .contact::after { content: ": linkedin.com/in/anton-jensen"; }
+        .resume { grid-template-columns: 1.9fr 1fr; gap: .9rem 1rem; }
+        h1 { font-size: 28pt; }
+        h2 { margin-bottom: .55rem; padding-bottom: .25rem; font-size: 13pt; break-after: avoid; }
+        .roles { gap: .55rem; }
+        .employer + .employer { margin-top: .6rem; padding-top: .6rem; }
+        .credentials { padding-left: .75rem; border-left: 1px solid var(--line); }
+        .credentials section + section, .credential + .credential { margin-top: .6rem; }
+        .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1rem; }
+        .role, .credential, .skill-group { break-inside: avoid; }
       }
     </style>
   </head>
-  <body>
-    <h1>Hello world</h1>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="wordmark" href="#top">Anton Toft Jensen</a>
+        <nav class="site-nav" aria-label="CV sections">
+          <a href="#work">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#skills">Skills</a>
+        </nav>
+      </header>
+
+      <main id="main">
+        <header class="profile">
+          <div>
+            <p class="location">Denmark</p>
+            <h1>Anton Toft Jensen</h1>
+            <p class="headline">Senior Software Engineer at Energinet</p>
+            <p class="summary">
+              I develop integration platforms and containerized applications. My work spans technical
+              leadership, performance testing across multiple clusters, and CI/CD.
+            </p>
+          </div>
+          <a class="contact" href="https://www.linkedin.com/in/anton-jensen/">
+            LinkedIn
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M4 12 12 4M5 4h7v7"/>
+            </svg>
+          </a>
+        </header>
+
+        <div class="resume">
+          <section id="work" aria-labelledby="work-heading">
+            <h2 id="work-heading">Experience</h2>
+            <article class="employer">
+              <h3>Energinet</h3>
+              <div class="roles">
+                <div class="role">
+                  <div class="role-heading">
+                    <h4>Senior Software Engineer</h4>
+                    <p class="date"><time datetime="2025-10">Oct 2025</time> – Present</p>
+                  </div>
+                  <ul>
+                    <li>Develop a new integration platform and help onboard customers.</li>
+                    <li>Build containerized adapter applications and define and test performance across multiple clusters.</li>
+                    <li>Lead technical work in a cross-functional team, from production code design and verification to CI/CD administration.</li>
+                  </ul>
+                </div>
+                <div class="role">
+                  <div class="role-heading">
+                    <h4>Software Engineer</h4>
+                    <p class="date"><time datetime="2024-09">Sep 2024</time> – <time datetime="2025-09">Sep 2025</time></p>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="employer">
+              <h3>Hesehus</h3>
+              <div class="roles">
+                <div class="role">
+                  <div class="role-heading">
+                    <h4>Senior Software Developer</h4>
+                    <p class="date"><time datetime="2020-08">Aug 2020</time></p>
+                  </div>
+                  <ul>
+                    <li>Clarified requirements with customers, developed solutions, and deployed releases.</li>
+                    <li>Supported production operations, including the Black Friday taskforce for Inspiration A/S.</li>
+                  </ul>
+                </div>
+                <div class="role">
+                  <div class="role-heading">
+                    <h4>Software Developer</h4>
+                    <p class="date"><time datetime="2015-08">Aug 2015</time> – <time datetime="2020-07">Jul 2020</time></p>
+                  </div>
+                  <ul>
+                    <li>Developed customer solutions for Dinex, Billig Arbejdstøj, and BabySam.</li>
+                    <li>Maintained existing solutions for Inspiration, Zizzi, Stof &amp; Stil, and other customers.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+            <article class="employer">
+              <h3>Aldi</h3>
+              <div class="roles">
+                <div class="role role-heading">
+                  <h4>Deputy Store Manager</h4>
+                  <p class="date"><time datetime="2011-11">Nov 2011</time> – <time datetime="2012-09">Sep 2012</time></p>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <div class="credentials">
+            <section id="education" aria-labelledby="education-heading">
+              <h2 id="education-heading">Education</h2>
+              <article class="credential">
+                <h3>Master’s in Computer Software Engineering</h3>
+                <p>University of Southern Denmark</p>
+                <p class="date"><time datetime="2022-09">Sep 2022</time> – <time datetime="2024-06">Jun 2024</time></p>
+              </article>
+              <article class="credential">
+                <h3>Bachelor’s in Computer Software Engineering</h3>
+                <p>University of Southern Denmark</p>
+                <p class="date"><time datetime="2020-09">Sep 2020</time> – <time datetime="2022-06">Jun 2022</time></p>
+              </article>
+              <article class="credential">
+                <h3>Computer Science (Datamatiker)</h3>
+                <p>Erhvervsakademiet Lillebælt</p>
+                <p class="date"><time datetime="2013-01">Jan 2013</time> – <time datetime="2015-06">Jun 2015</time></p>
+              </article>
+            </section>
+
+            <section aria-labelledby="certification-heading">
+              <h2 id="certification-heading">Certification</h2>
+              <article class="credential">
+                <h3>Introduction to Computer Science I</h3>
+                <p>HarvardX / edX</p>
+                <p class="date"><time datetime="2012-10">Oct 2012</time> · HarvardX/CS50x/2012</p>
+              </article>
+            </section>
+          </div>
+
+          <section class="skills" id="skills" aria-labelledby="skills-heading">
+            <h2 id="skills-heading">Technical skills</h2>
+            <div class="skill-grid">
+              <div class="skill-group">
+                <h3>Application development</h3>
+                <p>C#, ASP.NET, Python, Java, JavaScript, Visual Basic, HTML, CSS, XML, Visual Studio, software development, microservice architecture</p>
+              </div>
+              <div class="skill-group">
+                <h3>Platform engineering &amp; delivery</h3>
+                <p>Kubernetes, Docker, Helm, Kustomize, Cilium, Traefik, Microsoft Azure, Azure DevOps, Google Cloud Platform, CI/CD</p>
+              </div>
+              <div class="skill-group">
+                <h3>Streaming &amp; observability</h3>
+                <p>Kafka, Strimzi, Schema Registry, MirrorMaker2, OpenTelemetry, Prometheus, Grafana</p>
+              </div>
+              <div class="skill-group">
+                <h3>Data &amp; storage</h3>
+                <p>SQL, Microsoft SQL Server, Redis, Elasticsearch, Amazon S3, SeaweedFS</p>
+              </div>
+              <div class="skill-group">
+                <h3>Quality &amp; practices</h3>
+                <p>Stryker, SonarCloud, ClamAV, agile methodologies</p>
+              </div>
+              <div class="skill-group">
+                <h3>Machine learning</h3>
+                <p>Deep Q-Network</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span>Anton Toft Jensen</span>
+        <a href="#top">Back to top</a>
+      </footer>
+    </div>
   </body>
 </html>
